@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>newsnest</Name>
+  <Repository>lucifix/newsnest:latest</Repository>
+  <Registry>https://hub.docker.com/r/lucifix/newsnest</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Lucifix/newsnest/issues</Support>
+  <Project>https://github.com/Lucifix/newsnest</Project>
+  <ReadMe>https://github.com/Lucifix/newsnest#readme</ReadMe>
+  <Overview>NewsNest is a self-hosted news feed that learns what you care about. It gathers your RSS and Atom feeds (plus GitHub release feeds) into one calm stream, folds the same story from different outlets into a single card, and uses Claude to rank and summarise what matters to you against an interests file you write yourself.
+
+Likes, dislikes and opens shift what you see, a calibration mode shows why every story ranks where it does, and a swipe deck lets you rate a backlog with one thumb. Keyword watches, mute filters, full-text search, saved stories and a day-by-day archive are built in. Installable as a PWA, with light and dark themes.
+
+AI is optional: add an Anthropic API key for ranking and summaries, with a hard daily spending cap (default $0.50). Without a key everything still works and stories are shown newest first.
+
+First run: set a password below, then open the WebUI. The config folder is filled with an example config on first start. Everything else lives in one SQLite file in the data folder.
+
+Meant for your LAN or a VPN. Don't expose it to the internet without an authenticating reverse proxy in front.</Overview>
+  <Category>Productivity: AI:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Lucifix/unraid-templates/main/templates/newsnest.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Lucifix/newsnest/main/newsnest/static/icons/icon-512.png</Icon>
+  <!-- The image runs as uid 1000 by default. Unraid creates missing appdata
+       paths owned by nobody:users (99:100), so run as that instead or the app
+       exits because it can't write its config or database. -->
+  <ExtraParams>--user 99:100</ExtraParams>
+  <ExtraSearchTerms>news rss atom feed reader aggregator claude anthropic llm summaries</ExtraSearchTerms>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/Lucifix/newsnest/main/docs/images/feed.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Lucifix/newsnest/main/docs/images/swipe.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Lucifix/newsnest/main/docs/images/feed-dark.png</Screenshot>
+  <Config Name="WebUI" Target="8080" Default="3095" Mode="tcp" Description="Host port for the web interface. The app listens on 8080 inside the container." Type="Port" Display="always" Required="true" Mask="false">3095</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/newsnest/config" Mode="rw" Description="config.yaml and your profile files. Filled from the example config on first start if empty." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/newsnest/config</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/newsnest/data" Mode="rw" Description="The SQLite database." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/newsnest/data</Config>
+  <Config Name="Password" Target="NEWSNEST_PASSWORD" Default="" Description="Login password for the web UI. Required: without one the app refuses all access." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Anthropic API key" Target="ANTHROPIC_API_KEY" Default="" Description="Optional. Enables ranking, summaries and weekly profile suggestions. Leave empty to run without AI (stories are shown newest first)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+</Container>

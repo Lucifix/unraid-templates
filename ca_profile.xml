@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
-  <Profile>Unraid templates for Model Workshop Manager, a self-hosted, single-user app for tracking your model kit stash, paint shelf, supplies and builds. For questions and bug reports, use GitHub Discussions or issues on the main project: https://github.com/Lucifix/model-workshop-manager</Profile>
+  <Profile>Unraid templates for Lucifix's self-hosted apps: Model Workshop Manager, a single-user app for tracking your model kit stash, paint shelf, supplies and builds, and NewsNest, a self-hosted news feed that learns what you care about. For questions and bug reports, use GitHub Discussions or issues on each app's main project: https://github.com/Lucifix/model-workshop-manager and https://github.com/Lucifix/newsnest</Profile>
   <Icon>https://raw.githubusercontent.com/Lucifix/model-workshop-manager/main/public/icon-512.png</Icon>
   <WebPage>https://github.com/Lucifix/unraid-templates</WebPage>
 </CommunityApplications>
